@@ -1,0 +1,160 @@
+import React from 'react';
+import { Book, GraduationCap, Users, User, LogIn, Star, ArrowRight } from 'lucide-react';
+
+// This is the main component for the Chinese Learning Website homepage.
+// It's a single-page application mockup built with React and Tailwind CSS.
+
+const App = () => {
+  // Mock data for featured courses
+  const courses = [
+    {
+      id: 1,
+      title: 'Tiếng Hoa Giao Tiếp Cấp Tốc HSK 1',
+      description: 'Khóa học dành cho người mới bắt đầu, tập trung vào giao tiếp cơ bản và phát âm chuẩn.',
+      level: 'HSK 1',
+      image: 'https://placehold.co/400x250/FDF6E3/A52A2A?text=HSK+1',
+    },
+    {
+      id: 2,
+      title: 'Tiếng Hoa Thương Mại & Kinh Doanh',
+      description: 'Học từ vựng và mẫu câu chuyên sâu cho môi trường kinh doanh và văn phòng.',
+      level: 'Trung cấp',
+      image: 'https://placehold.co/400x250/FDF6E3/4B0082?text=Kinh+Doanh',
+    },
+    {
+      id: 3,
+      title: 'Luyện Thi HSK 5 Toàn Diện',
+      description: 'Lộ trình ôn thi chuyên sâu, giúp bạn đạt điểm cao trong kỳ thi HSK 5.',
+      level: 'HSK 5',
+      image: 'https://placehold.co/400x250/FDF6E3/8B4513?text=HSK+5',
+    },
+  ];
+
+  // Mock data for testimonials
+  const testimonials = [
+    {
+      id: 1,
+      name: 'Nguyễn Thanh Hà',
+      text: 'Phương pháp giảng dạy rất dễ hiểu, thầy cô nhiệt tình. Mình đã tự tin giao tiếp sau 3 tháng!',
+      rating: 5,
+    },
+    {
+      id: 2,
+      name: 'Trần Văn Long',
+      text: 'Trang web có giao diện đẹp và các bài tập tương tác rất hiệu quả. Rất đáng tiền!',
+      rating: 5,
+    },
+    {
+      id: 3,
+      name: 'Lê Thị Mai',
+      text: 'Nhờ có website này mà mình đã đạt được HSK 4 như mong muốn. Cảm ơn các thầy cô rất nhiều!',
+      rating: 4,
+    },
+  ];
+
+  return (
+    <div className="bg-gray-50 min-h-screen text-gray-800 font-inter">
+      {/* Navigation Bar */}
+      <nav className="bg-white shadow-md p-4 sticky top-0 z-50">
+        <div className="container mx-auto flex justify-between items-center">
+          <div className="text-2xl font-bold text-red-600">
+            <span className="text-black">Học</span> Tiếng Hoa
+          </div>
+          <div className="hidden md:flex space-x-6 items-center">
+            <a href="#" className="hover:text-red-600 transition duration-300 flex items-center gap-1">
+              <Book size={18} /> Khóa học
+            </a>
+            <a href="#" className="hover:text-red-600 transition duration-300 flex items-center gap-1">
+              <GraduationCap size={18} /> Từ điển & Ngữ pháp
+            </a>
+            <a href="#" className="hover:text-red-600 transition duration-300 flex items-center gap-1">
+              <Users size={18} /> Cộng đồng
+            </a>
+            <a href="#" className="hover:text-red-600 transition duration-300 flex items-center gap-1">
+              <User size={18} /> Đăng nhập
+            </a>
+            <button className="bg-red-600 text-white px-4 py-2 rounded-full hover:bg-red-700 transition duration-300 flex items-center gap-2">
+              Đăng ký ngay <ArrowRight size={18} />
+            </button>
+          </div>
+          {/* Mobile menu button */}
+          <button className="md:hidden">
+            <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16m-7 6h7" />
+            </svg>
+          </button>
+        </div>
+      </nav>
+
+      <main>
+        {/* Hero Section */}
+        <section className="bg-gradient-to-r from-red-500 to-yellow-500 text-white py-20 px-4 md:py-32 flex flex-col items-center justify-center text-center">
+          <div className="container mx-auto">
+            <h1 className="text-4xl md:text-6xl font-bold leading-tight mb-4">
+              Khám Phá Sức Mạnh Tiếng Hoa Cùng Chúng Tôi
+            </h1>
+            <p className="text-xl md:text-2xl max-w-2xl mx-auto mb-8">
+              Nền tảng học tiếng Hoa toàn diện, hiện đại và hiệu quả. Bắt đầu hành trình chinh phục tiếng Hoa ngay hôm nay!
+            </p>
+            <button className="bg-white text-red-600 font-bold px-8 py-3 rounded-full text-lg hover:bg-gray-100 transition duration-300 shadow-lg">
+              Bắt đầu miễn phí
+            </button>
+          </div>
+        </section>
+
+        {/* Featured Courses Section */}
+        <section className="py-16 px-4">
+          <div className="container mx-auto">
+            <h2 className="text-3xl md:text-4xl font-bold text-center mb-12">Khóa Học Nổi Bật</h2>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+              {courses.map(course => (
+                <div key={course.id} className="bg-white rounded-xl shadow-lg hover:shadow-2xl transition-shadow duration-300 overflow-hidden">
+                  <img src={course.image} alt={course.title} className="w-full h-48 object-cover"/>
+                  <div className="p-6">
+                    <span className="bg-red-100 text-red-600 text-xs font-semibold px-2 py-1 rounded-full mb-2 inline-block">
+                      {course.level}
+                    </span>
+                    <h3 className="text-xl font-bold mb-2">{course.title}</h3>
+                    <p className="text-gray-600 text-sm">{course.description}</p>
+                    <button className="mt-4 text-red-600 font-semibold flex items-center gap-1 hover:gap-2 transition-all duration-300">
+                      Xem chi tiết <ArrowRight size={16} />
+                    </button>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Testimonials Section */}
+        <section className="bg-gray-100 py-16 px-4">
+          <div className="container mx-auto">
+            <h2 className="text-3xl md:text-4xl font-bold text-center mb-12">Học Viên Nói Gì Về Chúng Tôi</h2>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+              {testimonials.map(testimonial => (
+                <div key={testimonial.id} className="bg-white p-8 rounded-xl shadow-lg">
+                  <div className="flex items-center mb-4">
+                    {[...Array(testimonial.rating)].map((_, i) => (
+                      <Star key={i} className="text-yellow-400 fill-current" size={20} />
+                    ))}
+                  </div>
+                  <p className="text-gray-700 italic mb-4">"{testimonial.text}"</p>
+                  <p className="font-semibold text-gray-800">- {testimonial.name}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+      </main>
+
+      {/* Footer */}
+      <footer className="bg-gray-800 text-white py-8 px-4">
+        <div className="container mx-auto text-center">
+          <p>&copy; 2024 Website Học Tiếng Hoa. Mọi quyền được bảo lưu.</p>
+        </div>
+      </footer>
+    </div>
+  );
+};
+
+export default App;
